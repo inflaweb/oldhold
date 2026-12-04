@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OH - Prototipo UI (Adultos Mayores)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Paleta Guindo y Dorado */
+        .bg-oh-guindo {
+            background: linear-gradient(135deg, #6b0f2b 0%, #420618 100%);
+        }
+        .bg-oh-gold {
+            background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
+        }
+        .text-oh-guindo {
+            color: #6b0f2b;
+        }
+        .text-oh-gold {
+            color: #d4af37;
+        }
+        .border-oh-gold {
+            border-color: #d4af37;
+        }
+        .border-oh-guindo {
+            border-color: #6b0f2b;
+        }
+        /* Evitar selección de texto al arrastrar tarjetas */
+        .no-select {
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="bg-stone-950 flex flex-col items-center justify-center min-h-screen p-4 font-sans">
+
+    <!-- MENÚ DE NAVEGACIÓN SOLO PARA VISUALIZAR LAS PANTALLAS -->
+    <div class="mb-4 flex flex-wrap justify-center gap-2 max-w-2xl bg-stone-900 border border-amber-500/20 p-3 rounded-xl shadow-lg">
+        <span class="text-amber-200/60 text-xs w-full text-center mb-1 uppercase tracking-wider">Selector de Pantallas (Solo Vista Previa)</span>
+        <button onclick="showScreen('registro')" class="px-3 py-1 bg-[#6b0f2b] border border-[#d4af37]/40 text-amber-100 text-xs rounded-full hover:bg-[#851436]">1. Registro</button>
+        <button onclick="showScreen('id-frente')" class="px-3 py-1 bg-[#6b0f2b] border border-[#d4af37]/40 text-amber-100 text-xs rounded-full hover:bg-[#851436]">2. ID Frente</button>
+        <button onclick="showScreen('id-reverso')" class="px-3 py-1 bg-[#6b0f2b] border border-[#d4af37]/40 text-amber-100 text-xs rounded-full hover:bg-[#851436]">3. ID Reverso</button>
+        <button onclick="showScreen('rostro')" class="px-3 py-1 bg-[#6b0f2b] border border-[#d4af37]/40 text-amber-100 text-xs rounded-full hover:bg-[#851436]">4. Rostro</button>
+        <button onclick="showScreen('foto-perfil')" class="px-3 py-1 bg-[#6b0f2b] border border-[#d4af37]/40 text-amber-100 text-xs rounded-full hover:bg-[#851436]">5. Perfil</button>
+        <button onclick="showScreen('home')" class="px-3 py-1 bg-oh-gold font-bold text-[#3b0515] text-xs rounded-full hover:opacity-90">6. Principal</button>
+        <button onclick="showScreen('ver-perfil')" class="px-3 py-1 bg-[#6b0f2b] border border-[#d4af37]/40 text-amber-100 text-xs rounded-full hover:bg-[#851436]">7. Ver Perfil</button>
+        <button onclick="showScreen('editar-perfil')" class="px-3 py-1 bg-[#6b0f2b] border border-[#d4af37]/40 text-amber-100 text-xs rounded-full hover:bg-[#851436]">8. Editar/Config</button>
+        <button onclick="showScreen('chat-lista')" class="px-3 py-1 bg-oh-gold font-bold text-[#3b0515] text-xs rounded-full hover:opacity-90">9. Chat</button>
+    </div>
+
+    <!-- MARCO DE TELÉFONO MÓVIL -->
+    <div class="w-[360px] h-[720px] bg-[#fdfaf5] rounded-[40px] shadow-2xl border-8 border-stone-800 overflow-hidden relative flex flex-col">
+
+        <!-- ==========================================
+             PANTALLA 1: REGISTRO
+        =========================================== -->
+        <div id="registro" class="screen hidden flex-1 flex flex-col p-6 overflow-y-auto no-scrollbar">
+            <div class="text-center mt-4 mb-6">
+                <h1 class="text-4xl font-extrabold text-oh-guindo tracking-widest">OH</h1>
+                <div class="w-10 h-0.5 bg-oh-gold mx-auto mt-1"></div>
+                <p class="text-xs text-stone-500 mt-2">Crea tu cuenta exclusiva</p>
+            </div>
+
+            <div class="space-y-3 flex-1">
+                <input type="text" placeholder="Nombre" class="w-full px-4 py-2.5 rounded-full bg-white border border-amber-900/20 text-sm focus:outline-none focus:border-[#d4af37]">
+                <input type="text" placeholder="Apellido" class="w-full px-4 py-2.5 rounded-full bg-white border border-amber-900/20 text-sm focus:outline-none focus:border-[#d4af37]">
+                <input type="email" placeholder="Correo" class="w-full px-4 py-2.5 rounded-full bg-white border border-amber-900/20 text-sm focus:outline-none focus:border-[#d4af37]">
+                <input type="text" placeholder="Apodo (opcional)" class="w-full px-4 py-2.5 rounded-full bg-white border border-amber-900/20 text-sm focus:outline-none focus:border-[#d4af37]">
+                
+                <div class="flex gap-2">
+                    <input type="number" placeholder="Edad" class="w-1/3 px-4 py-2.5 rounded-full bg-white border border-amber-900/20 text-sm focus:outline-none focus:border-[#d4af37]">
+                    <input type="text" placeholder="País (opcional)" class="w-2/3 px-4 py-2.5 rounded-full bg-white border border-amber-900/20 text-sm focus:outline-none focus:border-[#d4af37]">
+                </div>
+
+                <div class="pt-3 space-y-2 text-xs text-stone-600">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" class="accent-[#6b0f2b] w-4 h-4 rounded">
+                        <span>Acepto el Aviso de Seguridad</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" class="accent-[#6b0f2b] w-4 h-4 rounded">
+                        <span>Acepto el Aviso de Privacidad</span>
+                    </label>
+                </div>
+            </div>
+
+            <button onclick="showScreen('id-frente')" class="w-full py-3 mt-4 rounded-full bg-oh-guindo border border-[#d4af37] text-amber-100 font-semibold shadow-md hover:opacity-95 transition">
+                Continuar
+            </button>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA 2: ESCANEO IDENTIDAD (FRENTE)
+        =========================================== -->
+        <div id="id-frente" class="screen hidden flex-1 flex flex-col items-center justify-between p-6">
+            <div class="text-center mt-4">
+                <h1 class="text-4xl font-extrabold text-oh-guindo tracking-widest">OH</h1>
+                <p class="text-stone-800 font-medium mt-4 text-lg">Escanearemos tu identidad</p>
+            </div>
+
+            <div class="w-full flex flex-col items-center">
+                <div class="w-64 h-40 relative flex items-center justify-center bg-[#6b0f2b]/5 rounded-xl">
+                    <div class="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-oh-gold rounded-tl-lg"></div>
+                    <div class="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-oh-gold rounded-tr-lg"></div>
+                    <div class="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-oh-gold rounded-bl-lg"></div>
+                    <div class="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-oh-gold rounded-br-lg"></div>
+                    <i class="fa-regular fa-id-card text-4xl text-[#6b0f2b]/40"></i>
+                </div>
+                <p class="text-sm text-stone-500 mt-4">Escanea tu identificación (Frente)</p>
+            </div>
+
+            <button onclick="showScreen('id-reverso')" class="w-full py-3 rounded-full bg-oh-guindo border border-[#d4af37] text-amber-100 font-semibold shadow-md">
+                Capturar Frente
+            </button>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA 3: ESCANEO IDENTIDAD (REVERSO)
+        =========================================== -->
+        <div id="id-reverso" class="screen hidden flex-1 flex flex-col items-center justify-between p-6">
+            <div class="text-center mt-4">
+                <h1 class="text-4xl font-extrabold text-oh-guindo tracking-widest">OH</h1>
+                <p class="text-stone-800 font-medium mt-4 text-lg px-4">Escanea el reverso de tu identificación</p>
+            </div>
+
+            <div class="w-full flex flex-col items-center">
+                <div class="w-64 h-40 relative flex items-center justify-center bg-[#6b0f2b]/5 rounded-xl">
+                    <div class="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-oh-gold rounded-tl-lg"></div>
+                    <div class="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-oh-gold rounded-tr-lg"></div>
+                    <div class="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-oh-gold rounded-bl-lg"></div>
+                    <div class="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-oh-gold rounded-br-lg"></div>
+                    <i class="fa-solid fa-barcode text-4xl text-[#6b0f2b]/40"></i>
+                </div>
+                <p class="text-sm text-stone-500 mt-4">Asegúrate de que el código sea legible</p>
+            </div>
+
+            <button onclick="showScreen('rostro')" class="w-full py-3 rounded-full bg-oh-guindo border border-[#d4af37] text-amber-100 font-semibold shadow-md">
+                Capturar Reverso
+            </button>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA 4: ESCANEO DE ROSTRO
+        =========================================== -->
+        <div id="rostro" class="screen hidden flex-1 flex flex-col items-center justify-between p-6">
+            <div class="text-center mt-4">
+                <h1 class="text-4xl font-extrabold text-oh-guindo tracking-widest">OH</h1>
+                <p class="text-stone-800 font-medium mt-4 text-lg">Escanea tu rostro</p>
+            </div>
+
+            <div class="w-48 h-64 rounded-[100px] border-4 border-dashed border-oh-gold bg-[#6b0f2b]/5 flex items-center justify-center relative">
+                <i class="fa-regular fa-face-smile text-6xl text-[#6b0f2b]/30"></i>
+            </div>
+
+            <button onclick="showScreen('foto-perfil')" class="w-full py-3 rounded-full bg-oh-guindo border border-[#d4af37] text-amber-100 font-semibold shadow-md">
+                Verificar Rostro
+            </button>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA 5: FOTO DE PERFIL
+        =========================================== -->
+        <div id="foto-perfil" class="screen hidden flex-1 flex flex-col items-center justify-between p-6">
+            <div class="text-center mt-4">
+                <h1 class="text-4xl font-extrabold text-oh-guindo tracking-widest">OH</h1>
+                <p class="text-stone-800 font-medium mt-4 text-lg">Foto de perfil</p>
+            </div>
+
+            <div class="w-48 h-64 rounded-[100px] border-4 border-oh-gold bg-white shadow-inner flex flex-col items-center justify-center relative">
+                <i class="fa-solid fa-user text-6xl text-[#6b0f2b]/20"></i>
+                <button class="mt-4 bg-[#6b0f2b] text-amber-200 px-3 py-1 rounded-full text-xs font-semibold">
+                    + Subir foto
+                </button>
+            </div>
+
+            <button onclick="showScreen('home')" class="w-full py-3 rounded-full bg-oh-gold text-[#3b0515] font-bold shadow-md">
+                Finalizar y Entrar
+            </button>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA 6: PRINCIPAL (SWIPE VERTICAL ADULTOS MAYORES)
+        =========================================== -->
+        <div id="home" class="screen flex-1 flex flex-col bg-[#fdfaf5] overflow-hidden">
+            <!-- Barra superior -->
+            <div class="flex justify-between items-center px-5 py-3 bg-oh-guindo text-amber-100 border-b border-[#d4af37]/40 z-20">
+                <button onclick="showScreen('ver-perfil')" class="text-amber-200/70 hover:text-[#d4af37] text-xl">
+                    <i class="fa-solid fa-user"></i>
+                </button>
+                <h1 class="text-2xl font-extrabold text-[#d4af37] tracking-widest">OH</h1>
+                <button onclick="showScreen('chat-lista')" class="text-amber-200/70 hover:text-[#d4af37] text-xl relative">
+                    <i class="fa-solid fa-comments"></i>
+                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#d4af37] rounded-full"></span>
+                </button>
+            </div>
+
+            <!-- Guía rápida de gesto vertical -->
+            <div class="bg-[#6b0f2b]/5 py-1.5 px-4 flex justify-between items-center text-[11px] font-semibold text-oh-guindo border-b border-[#d4af37]/20 z-20">
+                <span><i class="fa-solid fa-arrow-up text-[#c59b27]"></i> Desliza arriba: Aceptar</span>
+                <span><i class="fa-solid fa-arrow-down text-[#6b0f2b]"></i> Abajo: Pasar</span>
+            </div>
+
+            <!-- Contenedor de Baraja de Tarjetas -->
+            <div id="card-deck" class="flex-1 p-3 relative flex flex-col justify-center items-center overflow-hidden">
+                <!-- Las tarjetas de adultos mayores se renderizan aquí con JS -->
+            </div>
+
+            <!-- Botones de Acción (Arriba = Aceptar / Abajo = Negar) -->
+            <div class="py-3.5 px-6 flex justify-around items-center bg-[#fdfaf5] z-20">
+                <button onclick="resetDeck()" title="Reiniciar perfiles" class="w-11 h-11 rounded-full bg-white shadow-md border border-amber-900/10 text-[#d4af37] flex items-center justify-center text-lg hover:scale-110 transition">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button onclick="triggerSwipe('down')" title="Deslizar abajo (Negar)" class="w-15 h-15 p-4 rounded-full bg-white shadow-lg border-2 border-[#6b0f2b]/20 text-[#6b0f2b] flex flex-col items-center justify-center hover:scale-110 transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+                <button onclick="triggerSwipe('up')" title="Deslizar arriba (Aceptar)" class="w-15 h-15 p-4 rounded-full bg-oh-guindo border-2 border-[#d4af37] shadow-lg text-[#d4af37] flex flex-col items-center justify-center hover:scale-110 transition">
+                    <i class="fa-solid fa-heart text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA 7: VER PERFIL (GERÓNIMO)
+        =========================================== -->
+        <div id="ver-perfil" class="screen hidden flex-1 flex flex-col p-6 overflow-y-auto no-scrollbar">
+            <div class="flex justify-between items-center text-oh-guindo">
+                <button onclick="showScreen('home')" class="p-2 hover:text-[#d4af37] text-lg">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="showScreen('editar-perfil')" class="p-2 hover:text-[#d4af37] text-lg">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col items-center mt-2">
+                <div class="relative">
+                    <div class="w-32 h-32 rounded-full bg-[#6b0f2b] border-4 border-oh-gold shadow-md overflow-hidden flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=300&q=80" alt="Gerónimo" class="w-full h-full object-cover">
+                    </div>
+                    <button onclick="showScreen('editar-perfil')" class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-oh-gold text-[#3b0515] flex items-center justify-center shadow border-2 border-white text-xs">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 mt-4">
+                    <h2 class="text-xl font-bold text-stone-800">Gerónimo, 60</h2>
+                    <button onclick="showScreen('editar-perfil')" class="text-oh-gold hover:text-oh-guindo text-sm">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+                </div>
+                <p class="text-sm text-stone-500">Mexicali, México</p>
+            </div>
+
+            <div class="mt-6 space-y-4">
+                <div class="bg-white p-4 rounded-2xl border border-[#d4af37]/30 shadow-sm">
+                    <h3 class="text-xs font-bold uppercase text-oh-guindo mb-1">Biografía</h3>
+                    <p class="text-sm text-stone-600">Disfrutando de la vida, buenas charlas, café por la mañana y conocer gente interesante.</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl border border-[#d4af37]/30 shadow-sm">
+                    <h3 class="text-xs font-bold uppercase text-oh-guindo mb-2">Aficiones</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-[#6b0f2b]/10 text-oh-guindo border border-[#6b0f2b]/20 rounded-full text-xs font-medium">Lectura</span>
+                        <span class="px-3 py-1 bg-[#6b0f2b]/10 text-oh-guindo border border-[#6b0f2b]/20 rounded-full text-xs font-medium">Caminatas</span>
+                        <span class="px-3 py-1 bg-[#6b0f2b]/10 text-oh-guindo border border-[#6b0f2b]/20 rounded-full text-xs font-medium">Música</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA 8: EDITAR PERFIL / CONFIGURACIÓN
+        =========================================== -->
+        <div id="editar-perfil" class="screen hidden flex-1 flex flex-col p-6 overflow-y-auto no-scrollbar">
+            <h2 class="text-center font-bold text-oh-guindo mb-4">Perfil y Configuración</h2>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-full bg-[#6b0f2b] border-2 border-oh-gold flex items-center justify-center text-[#d4af37] shrink-0 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?auto=format&fit=crop&w=200&q=80" alt="Gerónimo" class="w-full h-full object-cover">
+                </div>
+                <div class="flex-1 flex items-center bg-white border border-amber-900/20 rounded-full px-3 py-1.5">
+                    <input type="text" value="Gerónimo" class="w-full text-sm focus:outline-none">
+                    <i class="fa-solid fa-pen text-xs text-oh-gold"></i>
+                </div>
+            </div>
+
+            <div class="space-y-3 flex-1">
+                <div>
+                    <label class="text-xs font-semibold text-stone-600 ml-2">Biografía</label>
+                    <textarea rows="3" class="w-full mt-1 p-3 rounded-2xl bg-white border border-amber-900/20 text-sm focus:outline-none" placeholder="Escribe sobre ti...">Disfrutando de la vida, buenas charlas y café por la mañana.</textarea>
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <label class="text-xs font-semibold text-stone-600 w-16">Edad</label>
+                    <input type="number" value="60" class="flex-1 px-4 py-1.5 rounded-full bg-white border border-amber-900/20 text-sm focus:outline-none">
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <label class="text-xs font-semibold text-stone-600 w-16">Ciudad</label>
+                    <input type="text" value="Mexicali" class="flex-1 px-4 py-1.5 rounded-full bg-white border border-amber-900/20 text-sm focus:outline-none">
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                    <label class="text-xs font-semibold text-stone-600 w-16">País</label>
+                    <input type="text" value="México" class="flex-1 px-4 py-1.5 rounded-full bg-white border border-amber-900/20 text-sm focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold text-stone-600 ml-2">Aficiones</label>
+                    <textarea rows="2" class="w-full mt-1 p-3 rounded-2xl bg-white border border-amber-900/20 text-sm focus:outline-none">Lectura, caminatas, música clásica</textarea>
+                </div>
+            </div>
+
+            <div class="flex gap-3 mt-4">
+                <button onclick="showScreen('ver-perfil')" class="flex-1 py-2.5 rounded-full border border-[#6b0f2b] text-oh-guindo text-sm font-semibold hover:bg-[#6b0f2b]/5">
+                    Cancelar
+                </button>
+                <button onclick="showScreen('ver-perfil')" class="flex-1 py-2.5 rounded-full bg-oh-guindo border border-[#d4af37] text-amber-100 text-sm font-semibold shadow-md hover:opacity-95">
+                    Guardar
+                </button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA 9A: LISTA DE CHATS Y MATCHES
+        =========================================== -->
+        <div id="chat-lista" class="screen hidden flex-1 flex flex-col bg-[#fdfaf5]">
+            <div class="flex justify-between items-center px-5 py-3 bg-oh-guindo text-amber-100 border-b border-[#d4af37]/40">
+                <button onclick="showScreen('home')" class="text-amber-200/80 hover:text-[#d4af37] text-lg">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <h1 class="text-xl font-extrabold text-[#d4af37] tracking-widest">MENSAJES</h1>
+                <div class="w-5"></div>
+            </div>
+
+            <div class="p-4 flex-1 overflow-y-auto no-scrollbar">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-oh-guindo mb-3">Nuevos Matches</h3>
+                <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                    <!-- Match 1 -->
+                    <button onclick="showScreen('chat-conversacion')" class="flex flex-col items-center shrink-0 group">
+                        <div class="w-16 h-16 rounded-full p-0.5 bg-oh-gold shadow-md">
+                            <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover rounded-full border-2 border-[#6b0f2b]">
+                        </div>
+                        <span class="text-xs font-semibold text-stone-700 mt-1 group-hover:text-oh-guindo">Elena</span>
+                    </button>
+                    <!-- Match 2 -->
+                    <button onclick="showScreen('chat-conversacion')" class="flex flex-col items-center shrink-0 group">
+                        <div class="w-16 h-16 rounded-full p-0.5 bg-oh-gold shadow-md">
+                            <img src="https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover rounded-full border-2 border-[#6b0f2b]">
+                        </div>
+                        <span class="text-xs font-semibold text-stone-700 mt-1 group-hover:text-oh-guindo">Carmen</span>
+                    </button>
+                    <!-- Match 3 -->
+                    <button onclick="showScreen('chat-conversacion')" class="flex flex-col items-center shrink-0 group">
+                        <div class="w-16 h-16 rounded-full p-0.5 bg-oh-gold shadow-md">
+                            <img src="https://images.unsplash.com/photo-1544168190-79c17527004f?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover rounded-full border-2 border-[#6b0f2b]">
+                        </div>
+                        <span class="text-xs font-semibold text-stone-700 mt-1 group-hover:text-oh-guindo">Roberto</span>
+                    </button>
+                </div>
+
+                <div class="w-full h-px bg-[#d4af37]/30 my-4"></div>
+
+                <h3 class="text-xs font-bold uppercase tracking-wider text-oh-guindo mb-3">Conversaciones</h3>
+                <div class="space-y-2">
+                    <button onclick="showScreen('chat-conversacion')" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-white border border-[#d4af37]/30 shadow-sm hover:border-[#6b0f2b] transition text-left">
+                        <div class="relative shrink-0">
+                            <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=200&q=80" class="w-14 h-14 object-cover rounded-full border-2 border-[#d4af37]">
+                            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-stone-800 text-sm">Elena, 64</h4>
+                                <span class="text-[10px] text-oh-gold font-semibold">10:42 AM</span>
+                            </div>
+                            <p class="text-xs text-stone-500 truncate mt-0.5">¡Qué gusto saludarte! Me encantó leer que disfrutas del café.</p>
+                        </div>
+                        <span class="w-5 h-5 rounded-full bg-oh-guindo text-[#d4af37] text-[10px] font-bold flex items-center justify-center">2</span>
+                    </button>
+
+                    <button onclick="showScreen('chat-conversacion')" class="w-full flex items-center gap-3 p-3 rounded-2xl bg-white border border-amber-900/10 hover:border-[#6b0f2b] transition text-left">
+                        <div class="relative shrink-0">
+                            <img src="https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?auto=format&fit=crop&w=200&q=80" class="w-14 h-14 object-cover rounded-full border border-stone-300">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-stone-800 text-sm">Carmen, 62</h4>
+                                <span class="text-[10px] text-stone-400">Ayer</span>
+                            </div>
+                            <p class="text-xs text-stone-500 truncate mt-0.5">¿Sueles ir a caminar al parque los domingos?</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             PANTALLA 9B: CONVERSACIÓN INDIVIDUAL
+        =========================================== -->
+        <div id="chat-conversacion" class="screen hidden flex-1 flex flex-col bg-[#fdfaf5]">
+            <div class="flex items-center justify-between px-4 py-3 bg-oh-guindo text-amber-100 border-b border-[#d4af37]/40">
+                <div class="flex items-center gap-3">
+                    <button onclick="showScreen('chat-lista')" class="text-amber-200 hover:text-[#d4af37]">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=200&q=80" class="w-10 h-10 object-cover rounded-full border-2 border-[#d4af37]">
+                    <div>
+                        <div class="flex items-center gap-1">
+                            <h3 class="font-bold text-sm text-amber-50">Elena, 64</h3>
+                            <i class="fa-solid fa-circle-check text-[#d4af37] text-xs"></i>
+                        </div>
+                        <span class="text-[10px] text-emerald-400">En línea</span>
+                    </div>
+                </div>
+                <button class="text-[#d4af37] hover:opacity-80">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 p-4 space-y-3 overflow-y-auto no-scrollbar flex flex-col">
+                <div class="text-center my-2">
+                    <span class="px-3 py-1 bg-[#d4af37]/15 text-oh-guindo text-[10px] font-semibold rounded-full border border-[#d4af37]/30">
+                        Hicieron match hoy
+                    </span>
+                </div>
+
+                <div class="self-start max-w-[78%]">
+                    <div class="bg-white border border-[#d4af37]/40 text-stone-800 px-4 py-2.5 rounded-2xl rounded-tl-none shadow-sm text-sm">
+                        ¡Hola Gerónimo! Vi que también te gusta la lectura y las caminatas tranquilas.
+                    </div>
+                    <span class="text-[10px] text-stone-400 ml-1">10:40 AM</span>
+                </div>
+
+                <div class="self-end max-w-[78%] flex flex-col items-end">
+                    <div class="bg-oh-guindo border border-[#d4af37]/50 text-amber-50 px-4 py-2.5 rounded-2xl rounded-tr-none shadow-sm text-sm">
+                        ¡Hola Elena! Qué gusto saludarte. Nada como una buena charla acompañada de un café.
+                    </div>
+                    <span class="text-[10px] text-oh-gold mr-1">10:41 AM <i class="fa-solid fa-check-double"></i></span>
+                </div>
+
+                <div class="self-start max-w-[78%]">
+                    <div class="bg-white border border-[#d4af37]/40 text-stone-800 px-4 py-2.5 rounded-2xl rounded-tl-none shadow-sm text-sm">
+                        ¡Qué gusto saludarte! Me encantó leer que disfrutas del café.
+                    </div>
+                    <span class="text-[10px] text-stone-400 ml-1">10:42 AM</span>
+                </div>
+            </div>
+
+            <div class="p-3 bg-white border-t border-[#d4af37]/30 flex items-center gap-2">
+                <button class="w-9 h-9 rounded-full text-oh-guindo hover:bg-[#6b0f2b]/10 flex items-center justify-center">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <input type="text" placeholder="Escribe un mensaje..." class="flex-1 bg-[#fdfaf5] border border-[#d4af37]/50 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-[#6b0f2b]">
+                <button class="w-10 h-10 rounded-full bg-oh-gold text-[#3b0515] shadow-md flex items-center justify-center hover:scale-105 transition">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script para navegación entre pantallas y deslizamiento vertical de tarjetas -->
+    <script>
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        // 4 perfiles de adultos mayores
+        const profiles = [
+            {
+                name: "Elena",
+                age: 64,
+                distance: "A 2 km de distancia",
+                tags: ["Lectura", "Café", "Jardinería"],
+                img: "https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Roberto",
+                age: 68,
+                distance: "A 4 km de distancia",
+                tags: ["Ajedrez", "Música Clásica", "Viajes"],
+                img: "https://images.unsplash.com/photo-1544168190-79c17527004f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Carmen",
+                age: 62,
+                distance: "A 3 km de distancia",
+                tags: ["Caminatas", "Cine", "Cocina"],
+                img: "https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                name: "Arturo",
+                age: 70,
+                distance: "A 5 km de distancia",
+                tags: ["Historia", "Danzón", "Fotografía"],
+                img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        let currentIndex = 0;
+
+        function renderDeck() {
+            const deck = document.getElementById('card-deck');
+            deck.innerHTML = '';
+
+            if (currentIndex >= profiles.length) {
+                deck.innerHTML = `
+                    <div class="text-center p-6 bg-white rounded-3xl border-2 border-[#d4af37]/40 shadow-md">
+                        <div class="w-16 h-16 rounded-full bg-oh-guindo text-[#d4af37] flex items-center justify-center mx-auto mb-3 text-2xl">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h3 class="font-bold text-oh-guindo text-lg">Has visto todos los perfiles</h3>
+                        <p class="text-xs text-stone-500 mt-1 mb-4">Vuelve a cargar la baraja para seguir explorando.</p>
+                        <button onclick="resetDeck()" class="px-5 py-2.5 rounded-full bg-oh-gold text-[#3b0515] font-bold text-xs shadow">
+                            Volver a ver perfiles
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Renderizar tarjeta siguiente (fondo) y tarjeta actual (frente)
+            for (let i = Math.min(currentIndex + 1, profiles.length - 1); i >= currentIndex; i--) {
+                const p = profiles[i];
+                const isTop = (i === currentIndex);
+
+                const card = document.createElement('div');
+                card.className = `absolute inset-3 rounded-3xl overflow-hidden shadow-xl border-2 border-[#d4af37]/60 bg-stone-900 no-select transition-transform duration-300 ${isTop ? 'z-10 cursor-grab active:cursor-grabbing' : 'z-0 scale-95 opacity-80'}`;
+                if (isTop) card.id = 'active-card';
+
+                card.innerHTML = `
+                    <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover pointer-events-none">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#2a0410] via-black/20 to-transparent pointer-events-none"></div>
+
+                    <!-- Etiqueta ACEPTAR (Arriba) -->
+                    <div id="badge-accept" class="opacity-0 transition-opacity duration-150 absolute bottom-28 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-oh-gold border-2 border-white text-[#3b0515] font-extrabold tracking-widest text-sm shadow-lg pointer-events-none">
+                        ME INTERESA
+                    </div>
+
+                    <!-- Etiqueta NEGAR (Abajo) -->
+                    <div id="badge-reject" class="opacity-0 transition-opacity duration-150 absolute top-10 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full bg-oh-guindo border-2 border-[#d4af37] text-amber-100 font-extrabold tracking-widest text-sm shadow-lg pointer-events-none">
+                        PASAR
+                    </div>
+
+                    <div class="absolute bottom-0 left-0 right-0 p-5 text-white pointer-events-none">
+                        <div class="flex items-end gap-2">
+                            <h2 class="text-3xl font-bold text-amber-50">${p.name}</h2>
+                            <span class="text-2xl font-light text-amber-200">${p.age}</span>
+                            <i class="fa-solid fa-circle-check text-[#d4af37] text-lg mb-1.5"></i>
+                        </div>
+                        <p class="text-sm text-amber-100/80 flex items-center gap-1 mt-1">
+                            <i class="fa-solid fa-location-dot text-[#d4af37]"></i> ${p.distance}
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-3">
+                            ${p.tags.map(tag => `<span class="px-2.5 py-0.5 bg-[#6b0f2b]/85 border border-[#d4af37]/40 backdrop-blur-sm rounded-full text-xs text-amber-100">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+
+                deck.appendChild(card);
+
+                if (isTop) {
+                    attachVerticalDrag(card);
+                }
+            }
+        }
+
+        function attachVerticalDrag(card) {
+            let startY = 0;
+            let currentY = 0;
+            let isDragging = false;
+
+            const acceptBadge = card.querySelector('#badge-accept');
+            const rejectBadge = card.querySelector('#badge-reject');
+
+            const onStart = (y) => {
+                isDragging = true;
+                startY = y;
+                card.style.transition = 'none';
+            };
+
+            const onMove = (y) => {
+                if (!isDragging) return;
+                currentY = y - startY;
+                card.style.transform = `translateY(${currentY}px) rotate(${currentY * 0.02}deg)`;
+
+                if (currentY < -40) {
+                    acceptBadge.style.opacity = Math.min(1, Math.abs(currentY) / 100);
+                    rejectBadge.style.opacity = 0;
+                } else if (currentY > 40) {
+                    rejectBadge.style.opacity = Math.min(1, currentY / 100);
+                    acceptBadge.style.opacity = 0;
+                } else {
+                    acceptBadge.style.opacity = 0;
+                    rejectBadge.style.opacity = 0;
+                }
+            };
+
+            const onEnd = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                card.style.transition = 'transform 0.3s ease';
+
+                if (currentY < -90) {
+                    completeSwipe('up');
+                } else if (currentY > 90) {
+                    completeSwipe('down');
+                } else {
+                    card.style.transform = 'translateY(0px) rotate(0deg)';
+                    acceptBadge.style.opacity = 0;
+                    rejectBadge.style.opacity = 0;
+                }
+                currentY = 0;
+            };
+
+            // Eventos de ratón
+            card.addEventListener('mousedown', (e) => onStart(e.clientY));
+            window.addEventListener('mousemove', (e) => onMove(e.clientY));
+            window.addEventListener('mouseup', onEnd);
+
+            // Eventos táctiles (móvil)
+            card.addEventListener('touchstart', (e) => onStart(e.touches[0].clientY));
+            card.addEventListener('touchmove', (e) => onMove(e.touches[0].clientY));
+            card.addEventListener('touchend', onEnd);
+        }
+
+        function triggerSwipe(direction) {
+            const card = document.getElementById('active-card');
+            if (!card) return;
+            const acceptBadge = card.querySelector('#badge-accept');
+            const rejectBadge = card.querySelector('#badge-reject');
+
+            if (direction === 'up') {
+                acceptBadge.style.opacity = 1;
+            } else {
+                rejectBadge.style.opacity = 1;
+            }
+            completeSwipe(direction);
+        }
+
+        function completeSwipe(direction) {
+            const card = document.getElementById('active-card');
+            if (!card) return;
+            card.style.transition = 'transform 0.35s ease, opacity 0.35s ease';
+            card.style.transform = direction === 'up' ? 'translateY(-120%) scale(0.95)' : 'translateY(120%) scale(0.95)';
+            card.style.opacity = '0';
+
+            setTimeout(() => {
+                currentIndex++;
+                renderDeck();
+            }, 280);
+        }
+
+        function resetDeck() {
+            currentIndex = 0;
+            renderDeck();
+        }
+
+        // Inicializar la baraja al cargar
+        renderDeck();
+    </script>
+</body>
+</html>
